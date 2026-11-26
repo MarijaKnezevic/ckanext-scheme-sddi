@@ -320,6 +320,30 @@ dataset_fields:
       en: A spatial extent (point or polygon) allows later searching by location.
       de: Über eine räumliche Ausdehnung (Punkt oder Polygon) kann später nach Katalogeinträgen gesucht werden.
 
+  - field_name: locationName
+    label:
+      en: Location Name
+      de: Ortsname
+    help_text:
+      en: Name of the city, district or neighbourhood where this entry is located.
+      de: Name der Stadt, des Bezirks oder der Gemeinde, in der sich dieser Katalogeintrag befindet.
+
+  - field_name: postalCode
+    label:
+      en: Postal Code
+      de: Postleitzahl
+    help_text:
+      en: Postal code of the location.
+      de: Postleitzahl des Standorts.
+
+  - field_name: country
+    label:
+      en: Country Name
+      de: Ländername
+    help_text:
+      en: Country where this entry is located.
+      de: Land, in dem sich dieser Katalogeintrag befindet.
+
   - field_name: custom-fields
     label:
       en: Custom Fields
