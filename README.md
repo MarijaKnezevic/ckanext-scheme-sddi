@@ -90,6 +90,37 @@ To install ckanext-scheme-sddi:
 
      sudo service apache2 reload
 
+## DCAT
+
+The extension includes a DCAT profile, `sddi_dcat`, for
+[ckanext-dcat](https://github.com/ckan/ckanext-dcat) (tested with v2.4.5).
+It exports SDDI metadata as RDF: fields that have a DCAT-AP 3 equivalent
+(collection period, themes, language, update period, contact point, creators,
+location, conformsTo/CRS, spatial resolution, version notes) are mapped to the
+standard terms, and all other SDDI fields are exported under the `sddi:`
+namespace. Export only: importing RDF into SDDI datasets is not supported.
+
+These settings are required in your `ckan.ini`:
+
+```ini
+ckan.plugins = ... dcat ...
+ckanext.dcat.rdf.profiles = sddi_dcat euro_dcat_ap_3
+ckanext.dcat.resource.inherit.license = true
+# optional, default <ckan.site_url>/ns/sddi#
+ckanext.scheme_sddi.rdf_namespace = https://<your-domain>/ns/sddi#
+```
+
+`sddi_dcat` must come before `euro_dcat_ap_3`.
+
+After updating the extension, reinstall the package, because `setup.cfg`
+registers a new entry point for the profile:
+
+    pip install -e .
+
+The DCAT endpoints are then available for every SDDI dataset type, for example
+`/catalog.ttl`, `/dataset/<name>.rdf` and `/geoobject/<name>.ttl`
+(formats: `.rdf`, `.xml`, `.ttl`, `.n3`, `.jsonld`).
+
 ## Developer installation
 
 To install ckanext-scheme-sddi for development, activate your CKAN virtualenv and

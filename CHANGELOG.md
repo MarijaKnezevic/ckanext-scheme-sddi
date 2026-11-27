@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file.
 - `docs/` folder updated with current UML diagram (PDF, image, XLSX)
 - Support for CKAN 2.11 and 2.12, while keeping CKAN 2.9 and 2.10 support
 - Tests for the plugin, helpers, validators and the access request view
+- DCAT export support for ckanext-dcat: `sddi_dcat` RDF profile (DCAT-AP 3 terms plus all other SDDI fields under `sddi:`), DCAT endpoints under every SDDI dataset type path, and an empty `dataset` schema so ckanext-dcat no longer fails with 404/500
 
 ### Changed
 - Resource access control field renamed from `distribution_access_rights` to `restricted_level` across all schemas to align with the restricted plugin
