@@ -16,6 +16,12 @@ It is possible to specify that the resources have the following rights:
 - same_organization - Users within the organization for which the catalog entry was created can access the resource.
 - only_allowed_users - Only selected users can access the resource.
 
+## Requirements
+
+Supported CKAN versions: **2.9, 2.10, 2.11 and 2.12** (Python 3).
+Requires [ckanext-scheming](https://github.com/ckan/ckanext-scheming) in a
+version that matches your CKAN version.
+
 ## Installation
 
 **TODO:** Add any additional install steps to the list below.
@@ -91,7 +97,7 @@ do:
 
     git clone https://github.com/Chair of Geoinformatics, Technical University of Munich/ckanext-scheme-sddi.git
     cd ckanext-scheme-sddi
-    python setup.py develop
+    pip install -e .
     pip install -r dev-requirements.txt
 
 

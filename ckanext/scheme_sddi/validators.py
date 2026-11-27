@@ -2,10 +2,9 @@ import json
 
 import ckanext.scheming.helpers as sh
 import ckan.lib.navl.dictization_functions as df
-from ckan.views.dataset import _tag_string_to_list
 
 from ckanext.scheming.validation import scheming_validator
-from ckantoolkit import _, get_validator
+from ckan.plugins.toolkit import _, get_validator
 import logging
 
 logger = logging.getLogger(__name__)

@@ -1,5 +1,5 @@
 composite-repeating_js:
-  filter: rjsmin
+  filters: rjsmin
   output: scheme_sddi/%(version)s_composite-repeating.js
   contents:
     - js/composite-repeating.js

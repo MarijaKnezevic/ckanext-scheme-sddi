@@ -7,7 +7,7 @@ import ckan.logic as logic
 import ckan.model as model
 import ckan.plugins.toolkit as tk
 
-import simplejson as json
+import json
 
 from flask import Blueprint, request
 
@@ -20,22 +20,30 @@ DataError = dictization_functions.DataError
 unflatten = dictization_functions.unflatten
 
 render = tk.render
+_ = tk._
 
 
 blueprint = Blueprint('restricted', __name__)
+
+
+def _current_user_name():
+    """Name of the logged-in user, or '' (CKAN 2.9 to 2.12)."""
+    current_user = getattr(tk, 'current_user', None)  # CKAN 2.10+
+    if current_user is not None:
+        return getattr(current_user, 'name', None) or ''
+    return getattr(tk.g, 'user', None) or ''  # CKAN 2.9
 
 
 def restricted_request_access_form(package_id, resource_id, data=None, errors=None, error_summary=None):
     """Redirects to form."""
     try:
         context = {'model': model, "session": model.Session,
-                   'user': tk.g.user,
-                   'auth_user_obj': tk.g.userobj}
+                   'user': _current_user_name()}
         logic.check_access('site_read', context)
     except logic.NotAuthorized:
         tk.abort(401, _('Not authorized to see this page'))
 
-    user_id = tk.g.user
+    user_id = _current_user_name()
     if not user_id:
         tk.abort(401, _('Access request form is available to logged in users only.'))
 
@@ -100,13 +108,15 @@ def _send_request_mail(data):
     success = False
     try:
 
+        # Flask endpoint names; the Pylons-style action= arguments no longer
+        # resolve on CKAN 2.10+.
         resource_link = tk.url_for(
-            action='resource_read',
+            'resource.read',
             id=data.get('package_name'),
             resource_id=data.get('resource_id'))
 
         resource_edit_link = tk.url_for(
-            action='resource.edit',
+            'resource.edit',
             id=data.get('package_name'),
             resource_id=data.get('resource_id'))
 

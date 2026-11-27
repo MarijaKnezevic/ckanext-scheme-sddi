@@ -43,6 +43,7 @@ class SchemeSddiPlugin(plugins.SingletonPlugin):
     def get_validators(self):
         return {
             "required_tags": validators.required_tags,
+            "composite_group2json": validators.composite_group2json,
             "composite_repeating_group2json": validators.composite_repeating_group2json,
             "float_validator": validators.float_validator,
         }
