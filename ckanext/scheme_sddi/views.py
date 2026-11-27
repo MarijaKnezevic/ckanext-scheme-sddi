@@ -36,13 +36,8 @@ def _current_user_name():
 
 def restricted_request_access_form(package_id, resource_id, data=None, errors=None, error_summary=None):
     """Redirects to form."""
-    try:
-        context = {'model': model, "session": model.Session,
-                   'user': _current_user_name()}
-        logic.check_access('site_read', context)
-    except logic.NotAuthorized:
-        tk.abort(401, _('Not authorized to see this page'))
-
+    # No check_access('site_read'): CKAN 2.11 removed that auth function (it
+    # always returned True), and the call fails with ValueError there.
     user_id = _current_user_name()
     if not user_id:
         tk.abort(401, _('Access request form is available to logged in users only.'))

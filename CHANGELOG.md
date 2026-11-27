@@ -30,6 +30,7 @@ All notable changes to this project will be documented in this file.
 - Python 3.11 and 3.12 classifiers and `python_requires = >=3.7` in `setup.cfg`
 
 ### Fixed
+- The "request access" page (`/dataset/<id>/restricted_request_access/<resource_id>`) returned HTTP 500 on CKAN 2.11+ (`Authorization function not found: site_read`). The check was removed: CKAN 2.11 removed `site_read`, which always returned `True` on older versions. Requires ckanext-theme-sddi with the `named_route` breadcrumb fix
 - Resource access restrictions were not enforced due to incorrect field name (`distribution_access_rights` instead of `restricted_level`)
 - Sending an access request failed: the view used `_()` without defining it, and built resource links with Pylons-style `action=` arguments that do not resolve on CKAN 2.10+
 - The `composite` preset in `sddi_presets.json` referenced the `composite_group2json` validator, which was not registered
