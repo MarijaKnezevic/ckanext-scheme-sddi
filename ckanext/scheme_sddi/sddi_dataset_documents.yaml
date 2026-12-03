@@ -352,14 +352,6 @@ dataset_fields:
 
  # ---- Dataset and Documents specific fields ----
 
-  - field_name: format
-    label:
-      en: Format
-      de: Format
-    help_text:
-      en: General format or representation of the content.
-      de: Allgemeines Format oder Darstellungsform des Inhalts.
-
   - field_name: data_type
     label:
       en: Data Type
